@@ -1,0 +1,16 @@
+{
+  "title": "Sandbox",
+  "description": "This guide will show you how to start your first AgentBox Sandbox.",
+  "pages": [
+    "lifecycle",
+    "// persistence",
+    "// metrics",
+    "metadata",
+    "environment-variables",
+    "// commands",
+    "list",
+    "connect",
+    "// internet-access",
+    "adb"
+  ]
+}

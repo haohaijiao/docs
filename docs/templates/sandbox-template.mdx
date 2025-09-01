@@ -1,0 +1,53 @@
+---
+title: Sandbox customization
+description: Here we show how to build a sandbox template using the AgentBox CLI
+---
+
+To create a sandbox template, you specify the e2b.Dockerfile. We then take this Dockerfile and create a new sandbox template from it and give you back a template ID. You can then use this template ID to create a new sandbox with the SDK based on the template you created.
+
+### The Steps to create custom sandbox
+
+Use this option if you know beforehand what packages you need in the sandbox.
+
+**1. [Install AgentBox CLI](/docs/cli/installation)**
+
+**2. [Authentication in CLI](/docs/cli/auth)**
+
+**3. Initialize sandbox template**
+
+```bash
+agentbox template init
+```
+
+**4. Customize e2b.Dockerfile**
+
+```
+## example
+RUN mkdir -p /work
+COPY ./YOUR_WORKPATH /work
+## do something here
+```
+
+**5. Build your sandbox template**
+
+Run the following command to build the sandbox template.
+
+```bash
+agentbox template build . -p YOUR_WORKPATH
+```
+
+This will take a while, as it convert the Docker image to a sandbox which is a small VM.
+At the end of the process you will see the sandbox ID like this:
+```
+Triggered custom build for the sandbox template vz3jbw9r8xradyrgnp2 with build ID: d2d703a0-bc1f-48f7-96b1-a129ea599dab
+
+Waiting for custom build to finish...
+
+Custom sandbox template finished building successfully!
+```
+
+**6. Start your custom sandbox**
+
+```bash
+agentbox sandbox sp ${YOUR_TEMPLATE_ID}
+```

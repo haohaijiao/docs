@@ -1,0 +1,11 @@
+{
+  "title": "CLI",
+  "description": "This guide will show you how to start your first AgentBox Sandbox.",
+  "pages": [
+    "installation",
+    "auth",
+    "list-sandboxs",
+    "shutdown-sandboxs",
+    "..."
+  ]
+}

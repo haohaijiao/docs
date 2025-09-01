@@ -1,0 +1,210 @@
+---
+title: Lifecycle
+# description: Here you'll find two ways to install custom packages in the AgentBox Sandbox.
+---
+{/* # Sandbox lifecycle */}
+{/* # <span style={{ textTransform: 'none' }}>Sandbox lifecycle</span> */}
+
+When you start the sandbox, it stays alive for 5 minutes by default but you can change it by passing the '**timeout**' parameter.
+After the time passes, the sandbox will be automatically shutdown.
+<Tabs items={["Python[Sync]"]}>
+  <Tab title="Python[Sync]">
+  ```python
+  from agentbox import Sandbox
+
+  # Create sandbox with and keep it running for 60 seconds.
+  # Note: The units are seconds.
+  sandbox = Sandbox(
+        api_key="e2b_xxxxxxxxxxxxxxxxxxxxxxxxx",
+        template="wemmodr8mb2uk3kn7exw",
+        timeout=60)
+
+  # Get sandbox information
+  info = sandbox.get_info()
+
+  print("init started_at:", info.started_at)
+  print("init end_at:", info.end_at)
+
+  ```
+  </Tab>
+ 
+  <Tab title="Python[Async]">
+  ```python Async
+  from agentbox import AsyncSandbox
+
+  # Create sandbox with and keep it running for 60 seconds.
+  # Note: The units are seconds.
+  sandbox = await AsyncSandbox.create(
+        api_key="e2b_xxxxxxxxxxxxxxxxxxxxxxxxx",
+        template="wemmodr8mb2uk3kn7exw",
+        timeout=60)
+
+   # Get sandbox information
+  info = await sandbox.get_info()
+
+  print("init started_at:", info.started_at)
+  print("init end_at:", info.end_at)
+
+  ```
+  </Tab>
+</Tabs>
+
+### Change sandbox timeout during runtime
+
+You can change the sandbox timeout when it's running by calling the the '**set_timeout**' method in Python.
+
+When you call the set timeout method, the sandbox timeout will be reset to the new value that you specified.
+
+This can be useful if you want to extend the sandbox lifetime when it's already running.
+You can for example start with a sandbox with 1 minute timeout and then periodically call set timout every time user interacts with it in your app.
+
+<Tabs items={["Python[Sync]"]}>
+  <Tab title="Python[Sync]">
+  ```python
+  from agentbox import Sandbox
+
+  # Create sandbox with and keep it running for 60 seconds.
+  sandbox = Sandbox(
+      api_key="e2b_xxxxxxxxxxxxxxxxxxxxxxxxx",
+      template="wemmodr8mb2uk3kn7exw",
+      timeout=60)
+
+  # Get sandbox information
+  info = sandbox.get_info()
+  print("init started_at:", info.started_at)
+  print("init end_at:", info.end_at)
+
+  # Change the sandbox timeout to 30 seconds.
+  # The new timeout will be 30 seconds from now.
+  sandbox.set_timeout(30)
+
+  # Get sandbox information
+  info = sandbox.get_info()
+  print("after set_timout, started_at:", info.started_at)
+  print("after set_timout, end_at:", info.end_at)
+
+  ```
+  </Tab>
+ 
+  <Tab title="Python[Async]">
+  ```python
+  from agentbox import AsyncSandbox
+
+  # Create sandbox with and keep it running for 60 seconds.
+  sandbox = await AsyncSandbox.create(
+      api_key="e2b_xxxxxxxxxxxxxxxxxxxxxxxxx",
+      template="wemmodr8mb2uk3kn7exw",
+      timeout=60)
+
+  # Get sandbox information
+  info = await sandbox.get_info()
+  print("init started_at:", info.started_at)
+  print("init end_at:", info.end_at)
+
+  # Change the sandbox timeout to 30 seconds.
+  # The new timeout will be 30 seconds from now.
+  await sandbox.set_timeout(30)
+
+  # Get sandbox information
+  info = await sandbox.get_info()
+  print("after set_timout, started_at:", info.started_at)
+  print("after set_timout, end_at:", info.end_at)
+
+  ```
+  </Tab>
+</Tabs>
+
+## Retrieve sandbox information
+
+You can retrieve sandbox information like sandbox ID, template, metadata, started at/end at date by calling the '**get_info**' method in Python.
+
+<Tabs items={["Python[Sync]"]}>
+  <Tab title="Python[Sync]">
+  ```python
+  from agentbox import Sandbox
+
+  # Create sandbox with and keep it running for 60 seconds.
+  sandbox = Sandbox(
+        api_key="e2b_xxxxxxxxxxxxxxxxxxxxxxxxx",
+        template="wemmodr8mb2uk3kn7exw",
+        timeout=60)
+
+  # Retrieve sandbox information.
+  info = sandbox.get_info()
+
+  print(info)
+
+  # SandboxInfo(sandbox_id='ig6f1yt6idvxkxl562scj-419ff533',
+  #   template_id='u7nqkmpn3jjf1tvftlsu',
+  #   name='base',
+  #   metadata={},
+  #   started_at=datetime.datetime(2025, 3, 24, 15, 42, 59, 255612, tzinfo=tzutc()),
+  #   end_at=datetime.datetime(2025, 3, 24, 15, 47, 59, 255612, tzinfo=tzutc())
+  # )
+  ```
+  </Tab>
+ 
+  <Tab title="Python[Async]">
+  ```python
+  from agentbox import AsyncSandbox
+
+  # Create sandbox with and keep it running for 60 seconds.
+  sandbox = await AsyncSandbox.create(
+        api_key="e2b_xxxxxxxxxxxxxxxxxxxxxxxxx",
+        template="wemmodr8mb2uk3kn7exw",
+        timeout=60)
+
+  # Retrieve sandbox information.
+  info = await sandbox.get_info()
+
+  print(info)
+
+  # SandboxInfo(sandbox_id='ig6f1yt6idvxkxl562scj-419ff533',
+  #   template_id='u7nqkmpn3jjf1tvftlsu',
+  #   name='base',
+  #   metadata={},
+  #   started_at=datetime.datetime(2025, 3, 24, 15, 42, 59, 255612, tzinfo=tzutc()),
+  #   end_at=datetime.datetime(2025, 3, 24, 15, 47, 59, 255612, tzinfo=tzutc())
+  # )
+  ```
+  </Tab>
+</Tabs>
+
+### Shutdown sandbox
+
+You can shutdown the sandbox any time even before the timeout is up by calling the '**kill**' method.
+<Tabs items={["Python[Sync]"]}>
+  <Tab title="Python[Sync]">
+  ```python
+  from agentbox import Sandbox
+
+  # Create sandbox with and keep it running for 60 seconds.
+  sandbox = Sandbox(
+        api_key="e2b_xxxxxxxxxxxxxxxxxxxxxxxxx",
+        template="wemmodr8mb2uk3kn7exw",
+        timeout=60)
+
+  # Shutdown the sandbox immediately. result is bool
+  result = sandbox.kill()
+  print("result for kill:", result)
+
+  ```
+  </Tab>
+ 
+  <Tab title="Python[Async]">
+  ```python
+  from agentbox import AsyncSandbox
+
+  # Create sandbox with and keep it running for 60 seconds.
+  sandbox = await AsyncSandbox.create(
+        api_key="e2b_xxxxxxxxxxxxxxxxxxxxxxxxx",
+        template="wemmodr8mb2uk3kn7exw",
+        timeout=60)
+
+  # Shutdown the sandbox immediately. result is bool
+  result = await sandbox.kill()
+  print("result for kill:", result)
+
+  ```
+  </Tab>
+</Tabs>

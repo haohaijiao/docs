@@ -1,0 +1,44 @@
+---
+title: Ready command
+description: The ready command allows you to specify a command that will determine template sandbox readiness before a snapshot is created.
+---
+
+### How to add ready command
+
+When you are building a sandbox template you can specify the ready command by using the --ready-cmd option:
+
+```bash
+agentbox template build --ready-cmd "<your-ready-command>"
+```
+
+
+### Sandbox template config
+You can specify the ready command inside the e2b.toml in the same directory where you run e2b template build.
+
+<Tabs items={["e2b.toml"]}>
+<Tab title="Toml">
+```toml
+# This is a config for E2B sandbox template
+template_id = "1wdqsf9le9gk21ztb4mo"
+dockerfile = "e2b.Dockerfile"
+template_name = "my-agent-sandbox"
+ready_cmd = "<your-ready-command>"  
+```
+</Tab>
+</Tabs>
+
+### Examples
+Here are some examples of the ready command you can use.
+
+Wait for URL to return 200 status code
+
+```bash
+ready_cmd = 'curl -s -o /dev/null -w "%{http_code}" http://localhost:3000 | grep -q "200"'
+```
+
+
+Wait for a specific process to start
+
+```bash
+ready_cmd = 'pgrep my-process-name > /dev/null'
+```

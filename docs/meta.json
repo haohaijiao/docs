@@ -1,0 +1,26 @@
+{
+  "title": "Documentation",
+  "description": "The AgentBox documentation",
+  "root": true,
+  "defaultOpen": true,
+  "pages": [
+    "quickstart",
+    "// quickstart/migrating-from-v0",
+    "---",
+    "sandbox",
+    "---",
+    "templates",
+    "---",
+    "filesystem",
+    "---",
+    "commands",
+    "---",
+    "cli",
+    "---",
+    "sdk",
+    "// ---Code Interpreting---",
+    "// code-interpreting/analyze-data-with-ai",
+    "// code-interpreting/create-charts-visualizations"
+
+  ]
+}

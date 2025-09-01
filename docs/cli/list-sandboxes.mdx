@@ -1,0 +1,53 @@
+---
+title: List sandboxes
+description: You can list sandboxes using the CLI command.
+---
+
+### List all sandboxes
+
+To list all sandboxes, use the following command:
+
+<Tabs items={["Bash"]}>
+  <Tab title="Bash">
+    ``` bash
+    agentbox sandbox list
+    ```
+  </Tab>
+</Tabs>
+
+This will return all sandboxes, both running and paused.
+
+### Filter by state
+
+To filter the sandboxes by their state you can specify the --state flag, which can either be "running", "paused" or both.
+
+<Tabs items={["Bash"]}>
+  <Tab title="Bash">
+    ``` bash
+    agentbox sandbox list --state running,paused
+    ```
+  </Tab>
+</Tabs>
+
+### Filter by metadata
+To filter the sandboxes by their metadata, use the --metadata flag.
+
+<Tabs items={["Bash"]}>
+  <Tab title="Bash">
+    ``` bash
+    agentbox sandbox list --metadata key1=value1,key2=value2
+    ```
+  </Tab>
+</Tabs>
+
+### List limit
+
+To limit the amount of sandboxes returned by the command, use the --limit flag.
+
+<Tabs items={["Bash"]}>
+  <Tab title="Bash">
+    ``` bash
+    agentbox sandbox list --limit 10
+    ```
+  </Tab>
+</Tabs>

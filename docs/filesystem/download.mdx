@@ -1,0 +1,44 @@
+---
+title: Download data
+description: You can download data from the sandbox using the files.read() method.
+---
+
+### Download file
+
+<Tabs items={["Python[Sync]"]}>
+  <Tab title="Python[Sync]">
+```python
+from agentbox import Sandbox
+
+sandbox = Sandbox(
+    api_key="e2b_xxxxxxxxxxxxxxxxxxxxxxxxx",
+    template="wemmodr8mb2uk3kn7exw",
+    timeout=120)
+
+# Read file from sandbox
+content = sandbox.files.read('/path/in/sandbox')
+# Write file to local filesystem
+with open('/local/path', 'w') as file:
+  file.write(content)
+```
+
+  </Tab>
+ 
+  <Tab title="Python[Async]">
+```python
+from agentbox import AsyncSandbox
+
+sandbox = await AsyncSandbox.create(
+    api_key="e2b_xxxxxxxxxxxxxxxxxxxxxxxxx",
+    template="wemmodr8mb2uk3kn7exw",
+    timeout=120)
+
+# Read file from sandbox
+content = await sandbox.files.read('/path/in/sandbox')
+# Write file to local filesystem
+with open('/local/path', 'w') as file:
+  file.write(content)
+```
+
+  </Tab>
+</Tabs>

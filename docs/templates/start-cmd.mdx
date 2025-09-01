@@ -1,0 +1,28 @@
+---
+title: Start command
+description: The start command allows you to specify a command that will be already running when you spawn your custom sandbox. 
+---
+
+### How to add start command
+
+When you are building a sandbox template you can specify the start command by using the -c option:
+
+```bash
+agentbox template build -c "<your-start-command>"
+```
+
+### Sandbox template config
+You can specify the start command also inside the e2b.toml in the same directory where you run e2b template build.
+
+<Tabs items={["e2b.toml"]}>
+<Tab title="Toml">
+```toml
+# This is a config for E2B sandbox template
+template_id = "1wdqsf9le9gk21ztb4mo"
+dockerfile = "e2b.Dockerfile"
+template_name = "my-agent-sandbox"
+start_cmd = "<your-start-command>"
+
+```
+</Tab>
+</Tabs>

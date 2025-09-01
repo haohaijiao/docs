@@ -1,0 +1,22 @@
+---
+title: Commands
+# description: Here you'll find two ways to install custom packages in the AgentBox Sandbox.
+---
+{/* # Running commands in sandbox */}
+
+You can run terminal commands inside the sandbox using the '**commands.run()**' method.
+
+<Tabs items={["Python[Sync]"]}>
+  <Tab title="Python[Sync]">
+```python
+from agentbox import Sandbox
+
+sandbox = Sandbox(api_key="e2b_xxxxxxxxxxxxxxxxxxxxxxxxx",
+    template="wemmodr8mb2uk3kn7exw",
+    timeout=120)
+
+result = sandbox.commands.run('ls -l')
+print(result)
+```
+  </Tab>
+</Tabs>

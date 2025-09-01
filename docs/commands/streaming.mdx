@@ -1,0 +1,21 @@
+---
+title: Streaming
+description: Streaming command output.
+---
+
+To stream command output as it is being executed, pass the on_stdout, on_stderr callbacks to the commands.run() method in Python.
+
+<Tabs items={["Python"]}>
+  <Tab title="Python">
+    ``` python
+    from agentbox import Sandbox
+
+    sandbox = Sandbox(api_key="e2b_xxxxxxxxxxxxxxxxxxxxxxxxx",
+        template="wemmodr8mb2uk3kn7exw",
+        timeout=120)
+
+    result = sandbox.commands.run('echo hello; sleep 1; echo world', on_stdout=lambda data: print(data), on_stderr=lambda data: print(data))
+    print(result)
+    ```
+  </Tab>
+</Tabs>

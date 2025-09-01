@@ -1,0 +1,28 @@
+---
+title: Shutdown sandboxes
+description: You can shutdown single or all running sandboxes with the AgentBox CLI.
+---
+
+### Shutdown single sandbox
+
+To shutdown a single sandbox, run the following command:
+
+<Tabs items={["Bash"]}>
+  <Tab title="Bash">
+    ``` bash
+    agentbox sandbox kill <sandbox-id>
+    ```
+  </Tab>
+</Tabs>
+
+### Shutdown all sandboxes
+
+To shutdown all running sandboxes, run the following command:
+
+<Tabs items={["Bash"]}>
+  <Tab title="Bash">
+    ``` bash
+    agentbox sandbox kill --all
+    ```
+  </Tab>
+</Tabs>

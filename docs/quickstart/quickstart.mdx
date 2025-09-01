@@ -1,0 +1,75 @@
+---
+title: Quickstart
+description: Here you'll find two ways to install custom packages in the AgentBox Sandbox.
+---
+
+There are two ways to install custom packages in the AgentBox Sandbox.
+
+[Create custom sandbox with CLI](#create-custom-sandbox-with-cli).
+
+[Create sandbox with Python SDK](#create-sandbox-with-python-sdk).
+
+---
+
+### Create custom sandbox with CLI
+
+Use this option if you know beforehand what packages you need in the sandbox.
+
+1. [Install AgentBox CLI](/docs/cli/installation)
+
+2. Login to AgentBox CLI
+
+Before you can create a custom sandbox, you need to login to AgentBox CLI.
+
+``` bash
+agentbox auth login -u your_email -p your_password
+```
+
+3. Build a sandbox template
+
+```bash
+# Init
+agentbox template init
+
+# Build
+agentbox template build
+```
+
+This will take a while, as it convert the Docker image to a sandbox which is a small VM.
+At the end of the process you will see the sandbox ID like this:
+```
+Running postprocessing. It can take up to few minutes.
+
+Postprocessing finished.
+
+✅ Building sandbox template YOUR_TEMPLATE_ID finished.
+```
+
+4. Start your custom sandbox
+Now you can pass the template ID to the SDK to start your custom sandbox.
+
+```bash
+agentbox sandbox sp ${TEMPALTE_ID}
+```
+
+---
+
+### Create sandbox with Python SDK
+
+1. [Install Python SDK](/docs/sdk/python)
+
+2. Create sandbox
+
+<Tabs items={["Python"]}>
+  <Tab title="Python">
+    ``` python
+    from agentbox import Sandbox
+
+    sandbox = Sandbox(api_key="e2b_xxxxxxxxxxxxxxxxxxxxxxxxx",
+        template="wemmodr8mb2uk3kn7exw",
+        timeout=120)
+
+    result = sandbox.commands.run('ls -l')
+    ```
+  </Tab>
+</Tabs>

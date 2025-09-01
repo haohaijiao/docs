@@ -1,0 +1,196 @@
+---
+title: ADB shell
+# description: Example of using adb_shell to run commands, transfer files, and manage APKs inside the AgentBox Sandbox.
+---
+
+{/* # ADB shell usage */}
+
+You can use the '**adb_shell**' feature of the sandbox to run shell commands, transfer files, and manage apps inside the Android sandbox.
+
+> 💡 **Note：**
+Always call '**sbx.adb_shell.connect()**'' before running commands, and '**sbx.adb_shell.close()**' when done.
+
+### Connect & run basic shell command
+
+<Tabs items={["Python[Sync]"]}>
+  <Tab title="Python[Sync]">
+```python
+from agentbox import Sandbox
+
+# Create sandbox
+sbx = Sandbox(
+    api_key="e2b_xxxxxxxxxxxxxxxxxxxxxxxxx",
+    template="wemmodr8mb2uk3kn7exw",
+    timeout=60
+)
+
+try:
+    # Connect adb shell
+    sbx.adb_shell.connect()
+
+    # Run shell command
+    result = sbx.adb_shell.shell("ls /")
+    print("Output:", result)
+
+    ...
+finally:
+    sbx.adb_shell.close()
+```
+  </Tab>
+  <Tab title="Python[Async]">
+```python
+from agentbox import AsyncSandbox
+
+# Create sandbox
+sbx = await AsyncSandbox.create(
+    api_key="e2b_xxxxxxxxxxxxxxxxxxxxxxxxx",
+    template="wemmodr8mb2uk3kn7exw",
+    timeout=60
+)
+
+try:
+    # Connect adb shell
+    await sbx.adb_shell.connect()
+
+    # Run shell command
+    result = await sbx.adb_shell.shell("ls /")
+    print("Output:", result)
+
+    ...
+finally:
+    await sbx.adb_shell.close()
+```
+  </Tab>
+</Tabs>
+
+### Upload, download, and read files
+<Tabs items={["Python[Sync]"]}>
+  <Tab title="Python[Sync]">
+```python
+# Upload file to sandbox
+sbx.adb_shell.push("./pytest.ini", "/data/local/tmp/pytest.ini")
+
+# Download file from sandbox
+sbx.adb_shell.pull("/data/local/tmp/pytest.ini", "./pytest002.ini")
+
+# Read file content inside sandbox
+ret = sbx.files.read("/data/local/tmp/pytest.ini")
+print("get ret:", ret)
+
+# Check file existence
+isExist = sbx.adb_shell.exists("/data/local/tmp/pytest.ini")
+print("isExist:", isExist)
+
+# Remove file
+sbx.adb_shell.shell("rm -f /data/local/tmp/pytest.ini")
+isExist = sbx.adb_shell.exists("/data/local/tmp/pytest.ini")
+print("isExist:", isExist)
+```
+  </Tab>
+  <Tab title="Python[Async]">
+```python
+# Upload file to sandbox
+await sbx.adb_shell.push("./pytest.ini", "/data/local/tmp/pytest.ini")
+
+# Download file from sandbox
+await sbx.adb_shell.pull("/data/local/tmp/pytest.ini", "./pytest002.ini")
+
+# Read file content inside sandbox
+ret = await sbx.files.read("/data/local/tmp/pytest.ini")
+print("get ret:", ret)
+
+# Check file existence
+isExist = await sbx.adb_shell.exists("/data/local/tmp/pytest.ini")
+print("isExist:", isExist)
+
+# Remove file
+await sbx.adb_shell.shell("rm -f /data/local/tmp/pytest.ini")
+isExist = await sbx.adb_shell.exists("/data/local/tmp/pytest.ini")
+print("isExist:", isExist)
+```
+  </Tab>
+</Tabs>
+
+### List installed packages
+<Tabs items={["Python[Sync]"]}>
+  <Tab title="Python[Sync]">
+```python
+# List installed packages
+pmList = sbx.adb_shell.shell("pm list packages")
+if "baidu" in pmList.lower():
+    print("Found a package with 'baidu' in its name")
+else:
+    print("No package with 'baidu' found")
+```
+  </Tab>
+  <Tab title="Python[Async]">
+```python
+# List installed packages
+pmList = await sbx.adb_shell.shell("pm list packages")
+if "baidu" in pmList.lower():
+    print("Found a package with 'baidu' in its name")
+else:
+    print("No package with 'baidu' found")
+```
+  </Tab>
+</Tabs>
+
+### Install APK and verify
+<Tabs items={["Python[Sync]"]}>
+  <Tab title="Python[Sync]">
+```python
+# Install APK
+sbx.adb_shell.install("./baidusearch_AndroidPhone_757p.apk", True)
+
+# Verify installation
+pmList = sbx.adb_shell.shell("pm list packages")
+if "baidu" in pmList.lower():
+    print("1 Found a package with 'baidu' in its name")
+else:
+    print("1 No package with 'baidu' found")
+```
+  </Tab>
+  <Tab title="Python[Async]">
+```python
+# Install APK
+await sbx.adb_shell.install("./baidusearch_AndroidPhone_757p.apk", True)
+
+# Verify installation
+pmList = await sbx.adb_shell.shell("pm list packages")
+if "baidu" in pmList.lower():
+    print("1 Found a package with 'baidu' in its name")
+else:
+    print("1 No package with 'baidu' found")
+```
+  </Tab>
+</Tabs>
+
+### Uninstall APK and verify
+<Tabs items={["Python[Sync]"]}>
+  <Tab title="Python[Sync]">
+```python
+# Uninstall APK
+sbx.adb_shell.uninstall("com.baidu.searchbox")
+
+# Verify uninstallation
+pmList = sbx.adb_shell.shell("pm list packages")
+if "baidu" in pmList.lower():
+    print("2 Found a package with 'baidu' in its name")
+else:
+    print("2 No package with 'baidu' found")
+```
+  </Tab>
+  <Tab title="Python[Async]">
+```python
+# Uninstall APK
+await sbx.adb_shell.uninstall("com.baidu.searchbox")
+
+# Verify uninstallation
+pmList = await sbx.adb_shell.shell("pm list packages")
+if "baidu" in pmList.lower():
+    print("2 Found a package with 'baidu' in its name")
+else:
+    print("2 No package with 'baidu' found")
+```
+  </Tab>
+</Tabs>

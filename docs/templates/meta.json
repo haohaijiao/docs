@@ -1,0 +1,11 @@
+{
+  "title": "Templates",
+  "description": "This guide will show you how to start your first AgentBox template.",
+  "pages": [
+    "sandbox-template",
+    "start-cmd",
+    "ready-cmd",
+    "customize-sandbox-CPU-RAM",
+    "..."
+  ]
+}

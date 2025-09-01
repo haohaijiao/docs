@@ -1,0 +1,83 @@
+---
+title: Running your first Sandbox
+description: This guide will show you how to start your first AgentBox Sandbox.
+---
+
+## 1. Create AgentBox account
+
+Every new AgentBox account get $100 in credits. You can sign up [here](https://agentbox.lingyiwanwu.net/sign-up).
+
+
+## 2. Set your environment variables
+1. Navigate to the [AgentBox Dashboard](/dashboard?tab=keys).
+2. Copy your API key.
+3. Paste your AgentBox API key into your `.env` file.
+```bash .env
+E2B_API_KEY=e2b_***
+```
+
+## 3. Install AgentBox SDK
+Install the AgentBox SDK to your project by running the following command in your terminal.
+<Tabs items={["JavaScript", "Python"]}>
+<Tab title="JavaScript">
+```bash
+npm i @agentbox-js/code-interpreter dotenv
+```
+</Tab>
+<Tab title="Python">
+```bash
+pip install agentbox-py-sdk
+```
+</Tab>
+</Tabs>
+
+
+## 4. Write code for starting Sandbox
+We'll write the minimal code for starting Sandbox, executing Python inside it and listing all files inside the root directory.
+<Tabs items={["JavaScript", "Python"]}>
+<Tab title="JavaScript">
+```ts index.js
+import 'dotenv/config'
+import { Sandbox } from '@agentbox-js/code-interpreter'
+
+const sbx = await Sandbox.create() // By default the sandbox is alive for 5 minutes
+const execution = await sbx.runCode('print("hello world")') // Execute Python inside the sandbox
+console.log(execution.logs)
+
+const files = await sbx.files.list('/')
+console.log(files)
+```
+</Tab>
+<Tab title="Python">
+```python main.py
+from dotenv import load_dotenv
+load_dotenv()
+from agentbox-py-sdk import Sandbox
+
+sbx = Sandbox() # By default the sandbox is alive for 5 minutes
+execution = sbx.run_code("print('hello world')") # Execute Python inside the sandbox
+print(execution.logs)
+
+files = sbx.files.list("/")
+print(files)
+```
+</Tab>
+</Tabs>
+
+
+## 5. Start your first AgentBox Sandbox
+Run the code with the following command:
+<Tabs items={["JavaScript", "Python"]}>
+<Tab title="JavaScript">
+```bash
+npx tsx ./index.ts
+```
+</Tab>
+<Tab title="Python">
+```bash
+python main.py
+```
+</Tab>
+</Tabs>
+
+

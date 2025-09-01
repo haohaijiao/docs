@@ -1,0 +1,102 @@
+---
+title: Persistence
+# description: Here you'll find two ways to install custom packages in the AgentBox Sandbox.
+---
+**Note：**
+Sandbox persistence is currently in public beta:
+1. You'll need to install the [beta version of the SDKs](/docs/sandbox/installing-beta-sdks).
+2. Consider [some limitations](#limitations-while-in-beta).
+3. The persistence is free for all users during the beta.
+
+{/* The sandbox persistence allows you to pause your sandbox and resume it later from the same state it was in when you paused it. */}
+
+This includes not only state of the sandbox's filesystem but also the sandbox's memory. This means all running processes, loaded variables, data, etc.
+
+{/* ## Pausing sandbox
+When you pause a sandbox, both the sandbox's filesystem and memory state will be saved. This includes all the files in the sandbox's filesystem and all the running processes, loaded variables, data, etc.
+
+<Tabs items={["Python[Sync]"]}>
+  <Tab title="Python[Sync]">
+```python
+from agentbox import Sandbox
+# or use Core: https://github.com/e2b-dev/e2b
+# from e2b import Sandbox
+#
+# or use Desktop: https://github.com/e2b-dev/desktop
+# from e2b_desktop import Sandbox
+
+sbx = Sandbox()
+print('Sandbox created', sbx.sandbox_id)
+
+# Pause the sandbox
+# You can save the sandbox ID in your database
+# to resume the sandbox later
+sandbox_id = sbx.pause()
+print('Sandbox paused', sandbox_id)
+```
+</Tabs>
+
+
+### Resuming sandbox
+When you resume a sandbox, it will be in the same state it was in when you paused it.
+This means that all the files in the sandbox's filesystem will be restored and all the running processes, loaded variables, data, etc. will be restored.
+
+<Tabs items={["Python[Sync]"]}>
+  <Tab title="Python[Sync]">
+```python
+from agentbox import Sandbox
+# or use Core: https://github.com/e2b-dev/e2b
+# from e2b import Sandbox
+#
+# or use Desktop: https://github.com/e2b-dev/desktop
+# from e2b_desktop import Sandbox
+
+sbx = Sandbox()
+print('Sandbox created', sbx.sandbox_id)
+
+# Pause the sandbox
+# You can save the sandbox ID in your database
+# to resume the sandbox later
+sandbox_id = sbx.pause()
+print('Sandbox paused', sandbox_id)
+
+# Resume the sandbox from the same state
+same_sbx = Sandbox.resume(sandbox_id)
+print('Sandbox resumed', same_sbx.sandbox_id)
+```
+</Tabs> */}
+
+### Removing sandboxes
+
+You can remove sandboxes by calling the '**kill**' method on the Sandbox instance.
+
+<Tabs items={["Python[Sync]"]}>
+  <Tab title="Python[Sync]">
+```python
+from agent import Sandbox
+
+# Create sandbox with and keep it running for 60 seconds.
+# Note: The units are seconds.
+sandbox = Sandbox(api_key="e2b_xxxxxxxxxxxxxxxxxxxxxxxxx",
+                  template="wemmodr8mb2uk3kn7exw",
+                  timeout=60)
+
+# Shutdown the sandbox immediately.
+result = sandbox.kill()
+print("result for kill:", result)
+    
+```
+  </Tab>
+</Tabs>
+
+
+### Network
+If you have a service (for example a server) running inside your sandbox and you pause the sandbox, the service won't be accessible from the outside and all the clients will be disconnected.
+If you resume the sandbox, the service will be accessible again but you need to connect clients again.
+
+
+### Limitations while in beta
+- It takes about 4 seconds per 1 GB RAM to pause the sandbox
+- It takes about 1 second to resume the sandbox
+- Sandbox can be paused up to 30 days
+  - After 30 days, the data will be deleted and you will not be able to resume the sandbox. Trying to resume sandbox that was deleted or does not exist will result in the '**NotFoundException**' exception in Python SDK

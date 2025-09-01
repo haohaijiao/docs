@@ -1,0 +1,116 @@
+---
+title: Upload data
+description: You can upload data to the sandbox using the files.write() method.
+---
+
+### Upload single file
+
+<Tabs items={["Python[Sync]"]}>
+  <Tab title="Python[Sync]">
+
+```python
+from agentbox import Sandbox
+
+sandbox = Sandbox(
+    api_key="e2b_xxxxxxxxxxxxxxxxxxxxxxxxx",
+    template="wemmodr8mb2uk3kn7exw",
+    timeout=120)
+
+# Read file from local filesystem
+with open("path/to/local/file", "rb") as file:
+  # Upload file to sandbox
+  sandbox.files.write("/path/in/sandbox", file)
+```
+
+  </Tab>
+ 
+  <Tab title="Python[Async]">
+
+```python
+from agentbox import AsyncSandbox
+
+sandbox = await AsyncSandbox.create(
+    api_key="e2b_xxxxxxxxxxxxxxxxxxxxxxxxx",
+    template="wemmodr8mb2uk3kn7exw",
+    timeout=120)
+
+# Read file from local filesystem
+with open("path/to/local/file", "rb") as file:
+  # Upload file to sandbox
+  await sandbox.files.write("/path/in/sandbox", file)
+```
+
+  </Tab>
+</Tabs>
+
+### Upload directory or multiple files
+
+<Tabs items={["Python[Sync]"]}>
+  <Tab title="Python[Sync]">
+
+```python
+from agentbox import Sandbox
+
+sandbox = Sandbox(
+    api_key="e2b_xxxxxxxxxxxxxxxxxxxxxxxxx",
+    template="wemmodr8mb2uk3kn7exw",
+    timeout=120)
+
+def read_directory_files(directory_path):
+    files = []
+
+    # Iterate through all files in the directory
+    for filename in os.listdir(directory_path):
+        file_path = os.path.join(directory_path, filename)
+
+        # Skip if it's a directory
+        if os.path.isfile(file_path):
+            # Read file contents in binary mode
+            with open(file_path, "rb") as file:
+                files.append({
+                    'path': file_path,
+                    'data': file.read()
+                })
+
+    return files
+
+files = read_directory_files("/local/dir")
+sandbox.files.write(files)
+```
+
+  </Tab>
+ 
+  <Tab title="Python[Async]">
+
+```python
+from agentbox import AsyncSandbox
+
+sandbox = await AsyncSandbox.create(
+    api_key="e2b_xxxxxxxxxxxxxxxxxxxxxxxxx",
+    template="wemmodr8mb2uk3kn7exw",
+    timeout=120)
+
+async def read_directory_files(directory_path):
+    files = []
+
+    # Iterate through all files in the directory
+    for filename in os.listdir(directory_path):
+        file_path = os.path.join(directory_path, filename)
+
+        # Skip if it's a directory
+        if os.path.isfile(file_path):
+            # Read file contents in binary mode
+            with open(file_path, "rb") as file:
+                files.append({
+                    'path': file_path,
+                    'data': file.read()
+                })
+
+    return files
+
+files = await read_directory_files("/local/dir")
+await sandbox.files.write(files)
+```
+
+  </Tab>
+</Tabs>

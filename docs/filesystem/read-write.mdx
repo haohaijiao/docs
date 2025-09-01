@@ -1,0 +1,118 @@
+---
+title: Read & write
+description: Read and write files.
+---
+
+### Reading files
+
+You can read files from the sandbox filesystem using the files.read() method.
+
+<Tabs items={["Python[Sync]"]}>
+  <Tab title="Python[Sync]">
+
+```python
+from agentbox import Sandbox
+
+sandbox = Sandbox(
+    api_key="e2b_xxxxxxxxxxxxxxxxxxxxxxxxx",
+    template="wemmodr8mb2uk3kn7exw",
+    timeout=120)
+
+file_content = sandbox.files.read('/path/to/file')
+```
+
+  </Tab>
+ 
+  <Tab title="Python[Async]">
+
+```python
+from agentbox import AsyncSandbox
+
+sandbox = await AsyncSandbox.create(
+    api_key="e2b_xxxxxxxxxxxxxxxxxxxxxxxxx",
+    template="wemmodr8mb2uk3kn7exw",
+    timeout=120)
+
+file_content = await sandbox.files.read('/path/to/file')
+```
+
+  </Tab>
+</Tabs>
+
+### Writing single file
+
+You can write single files to the sandbox filesystem using the files.write() method.
+
+<Tabs items={["Python[Sync]"]}>
+  <Tab title="Python[Sync]">
+
+```python
+from agentbox import Sandbox
+
+sandbox = Sandbox(
+    api_key="e2b_xxxxxxxxxxxxxxxxxxxxxxxxx",
+    template="wemmodr8mb2uk3kn7exw",
+    timeout=120)
+
+await sandbox.files.write('/path/to/file', 'file content')
+```
+
+  </Tab>
+ 
+  <Tab title="Python[Async]">
+
+```python
+from agentbox import AsyncSandbox
+
+sandbox = await AsyncSandbox.create(
+    api_key="e2b_xxxxxxxxxxxxxxxxxxxxxxxxx",
+    template="wemmodr8mb2uk3kn7exw",
+    timeout=120)
+
+await sandbox.files.write('/path/to/file', 'file content')
+```
+
+  </Tab>
+</Tabs>
+
+### Writing multiple files
+
+You can also write multiple files to the sandbox filesystem using the files.write() method.
+
+<Tabs items={["Python[Sync]"]}>
+  <Tab title="Python[Sync]">
+
+```python
+from agentbox import Sandbox
+
+sandbox = Sandbox(
+    api_key="e2b_xxxxxxxxxxxxxxxxxxxxxxxxx",
+    template="wemmodr8mb2uk3kn7exw",
+    timeout=120)
+
+sandbox.files.write([
+    { "path": "/path/to/a", "data": "file content" },
+    { "path": "another/path/to/b", "data": "file content" }
+])
+```
+
+  </Tab>
+ 
+  <Tab title="Python[Async]">
+
+```python
+from agentbox import AsyncSandbox
+
+sandbox = await AsyncSandbox.create(
+    api_key="e2b_xxxxxxxxxxxxxxxxxxxxxxxxx",
+    template="wemmodr8mb2uk3kn7exw",
+    timeout=120)
+
+await sandbox.files.write([
+    { "path": "/path/to/a", "data": "file content" },
+    { "path": "another/path/to/b", "data": "file content" }
+])
+```
+
+  </Tab>
+</Tabs>

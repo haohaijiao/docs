@@ -1,0 +1,140 @@
+---
+title: Connect to running sandbox
+# description: Here you'll find two ways to install custom packages in the AgentBox Sandbox.
+---
+{/* # Connect to running sandbox */}
+
+If you have a running sandbox, you can connect to it using the '**Sandbox.connect()**' method and then start controlling it with our SDK.
+
+This is useful if you want to, for example, reuse the same sandbox instance for the same user after a short period of inactivity.
+
+**1. Get the sandbox ID**
+
+To connect to a running sandbox, you first need to retrieve its ID. You can do this by calling the '**Sandbox.list()**' method.
+
+> **Note：**
+If you're using the beta version of the SDKs, the '**Sandbox.list()**' method was updated. See [List Sandboxes](/docs/sandbox/list#changes-in-the-beta-sdks) for more information.
+{/* If you're using the [beta version of the SDKs](/docs/sandbox/installing-beta-sdks), the '**Sandbox.list()**' method was updated. See [List Sandboxes](/docs/sandbox/list#changes-in-the-beta-sdks) for more information. */}
+
+
+<Tabs items={["Python[Sync]"]}>
+  <Tab title="Python[Sync]">
+
+```python
+from agentbox import Sandbox
+
+# Create sandbox with and keep it running for 60 seconds.
+# Note: The units are seconds.
+sandbox = Sandbox(
+    api_key="e2b_xxxxxxxxxxxxxxxxxxxxxxxxx",
+    template="wemmodr8mb2uk3kn7exw",
+    timeout=60)
+    
+# Get all running sandboxes
+running_sandboxes = Sandbox.list(api_key="e2b_xxxxxxxxxxxxxxxxxxxxxxxxx")
+
+# Get the ID of the sandbox you want to connect to
+if len(running_sandboxes) == 0:
+    raise Exception("No running sandboxes found")
+
+# Get the ID of the sandbox you want to connect to
+sandbox_id = running_sandboxes[0].sandbox_id
+print(sandbox_id)
+
+```
+  </Tab>
+ 
+  <Tab title="Python[Async]">
+
+```python
+from agentbox import AsyncSandbox
+
+# Create sandbox with and keep it running for 60 seconds.
+# Note: The units are seconds.
+sandbox = await AsyncSandbox.create(
+    api_key="e2b_xxxxxxxxxxxxxxxxxxxxxxxxx",
+    template="wemmodr8mb2uk3kn7exw",
+    timeout=60)
+    
+# Get all running sandboxes
+running_sandboxes = await AsyncSandbox.list(api_key="e2b_xxxxxxxxxxxxxxxxxxxxxxxxx")
+
+# Get the ID of the sandbox you want to connect to
+if len(running_sandboxes) == 0:
+    raise Exception("No running sandboxes found")
+
+# Get the ID of the sandbox you want to connect to
+sandbox_id = running_sandboxes[0].sandbox_id
+print(sandbox_id)
+
+```
+  </Tab>
+</Tabs>
+
+**2. Connect to the sandbox**
+
+Now that you have the sandbox ID, you can connect to the sandbox using the '**Sandbox.connect()**' method.
+
+<Tabs items={["Python[Sync]"]}>
+  <Tab title="Python[Sync]">
+```python
+from agentbox import Sandbox
+
+# Create sandbox with and keep it running for 60 seconds.
+# Note: The units are seconds.
+sandbox = Sandbox(
+    api_key="e2b_xxxxxxxxxxxxxxxxxxxxxxxxx",
+    template="wemmodr8mb2uk3kn7exw",
+    timeout=60)
+
+# Get all running sandboxes
+running_sandboxes = Sandbox.list(api_key="e2b_xxxxxxxxxxxxxxxxxxxxxxxxx")
+
+# Get the ID of the sandbox you want to connect to
+if len(running_sandboxes) == 0:
+    raise Exception("No running sandboxes found")
+
+# Get the ID of the sandbox you want to connect to
+sandbox_id = running_sandboxes[0].sandbox_id
+print(sandbox_id)
+
+conn = Sandbox.connect(
+    api_key="e2b_xxxxxxxxxxxxxxxxxxxxxxxxx",
+    sandbox_id=sandbox_id)
+
+print(conn.get_info())
+
+```
+  </Tab>
+ 
+  <Tab title="Python[Async]">
+```python
+from agentbox import AsyncSandbox
+
+# Create sandbox with and keep it running for 60 seconds.
+# Note: The units are seconds.
+sandbox = await AsyncSandbox.create(
+    api_key="e2b_xxxxxxxxxxxxxxxxxxxxxxxxx",
+    template="wemmodr8mb2uk3kn7exw",
+    timeout=60)
+
+# Get all running sandboxes
+running_sandboxes = await AsyncSandbox.list(api_key="e2b_xxxxxxxxxxxxxxxxxxxxxxxxx")
+
+# Get the ID of the sandbox you want to connect to
+if len(running_sandboxes) == 0:
+    raise Exception("No running sandboxes found")
+
+# Get the ID of the sandbox you want to connect to
+sandbox_id = running_sandboxes[0].sandbox_id
+print(sandbox_id)
+
+conn = await AsyncSandbox.connect(
+    api_key="e2b_xxxxxxxxxxxxxxxxxxxxxxxxx",
+    sandbox_id=sandbox_id)
+
+print(await conn.get_info())
+
+```
+  </Tab>
+</Tabs>

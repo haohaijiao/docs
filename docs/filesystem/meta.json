@@ -1,0 +1,12 @@
+{
+  "title": "Filesystem",
+  "description": "This guide will show you how to start your first AgentBox Sandbox.",
+  "pages": [
+    "filesystem",
+    "read-write",
+    "watch",
+    "upload",
+    "download",
+    "..."
+  ]
+}
